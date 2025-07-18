@@ -7,6 +7,7 @@ import StorySection from './components/StorySection';
 import NavigationDots from './components/NavigationDots';
 import AnimatedStars from './components/AnimatedStars';
 import Constellations from './components/Constellations';
+import BackgroundMusic from './components/BackgroundMusic';
 
 export default function Home() {
   // track which story section is currently in view
@@ -95,6 +96,7 @@ export default function Home() {
 
   return (
     <div className="bg-gray-900 min-h-screen overflow-x-hidden" suppressHydrationWarning>
+      <BackgroundMusic />
       {/* Hero section includes parallax planets and interactive quotes */}
       <HeroSection />
 
