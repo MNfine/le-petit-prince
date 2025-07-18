@@ -1,0 +1,86 @@
+.interactive-planet {
+  position: relative;
+}
+
+/* planet name always visible */
+.planet-name {
+  position: absolute;
+  bottom: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.7);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.interactive-planet:hover .planet-name {
+  background: rgba(255,255,255,0.4);
+  color: #fff;
+}
+
+/* tooltip container */
+.planet-tooltip {
+  position: absolute;
+  top: -110px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  min-width: 200px;
+  max-width: 300px;
+}
+
+/* show on hover */
+.interactive-planet:hover .planet-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(-8px);
+}
+
+/* quote text */
+.tooltip-text {
+  position: relative;
+  margin: 0;
+  padding: 12px 16px;
+  padding-bottom: 32px;
+  background: linear-gradient(
+    to right,
+    rgba(152, 34, 255, 0.85),
+    rgba(110, 219, 255, 0.85)
+  );
+  border-radius: 12px;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.3;
+  color: #fff;
+}
+
+/* Earth planet specific tooltip */
+.earth-tooltip {
+  top: -30px !important; /* Lower position */
+  left: -80px !important; /* Position to the left of the planet */
+}
+
+/* Ensure Earth tooltip stays upright */
+.interactive-planet:hover .earth-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* author line inside same box */
+.tooltip-author {
+  position: absolute;
+  bottom: 10px;
+  right: 16px;
+  margin: 0;
+  font-size: 12px;
+  color: #fff;
+  font-weight: normal;
+}

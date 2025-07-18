@@ -1,0 +1,444 @@
+@import url('https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.min.css');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide NextJS error overlays and DevTools notifications */
+div[data-nextjs-toast],
+div[data-nextjs-toast-wrapper],
+div[data-next-error-overlay],
+div[id*="nextjs"],
+div[class*="nextjs-toast"],
+div[class*="error-overlay"],
+div[data-testid*="error"],
+div[role="alert"][class*="toast"],
+div[style*="z-index: 99999"],
+div[style*="position: fixed"][style*="top: 0"],
+.react-hot-toast,
+#__next-dev-error-overlay,
+nextjs-portal {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Hide specific DevTools notifications */
+div[data-next-badge-root="true"],
+div[data-nextjs-toast-wrapper="true"],
+div[style*="--duration-short"],
+div[style*="animate-out-duration"],
+div[style*="cubic-bezier(0.23, 0.88, 0.26, 0.92)"] {
+  display: none !important;
+}
+
+/* Stars background animation */
+.stars-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: transparent;
+  overflow: hidden;
+}
+
+.stars-bg::before,
+.stars-bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background-image: 
+    /* Large bright stars - yellow tones */
+    radial-gradient(3px 3px at 25px 45px, rgba(255,255,224,0.9), transparent 4px),
+    radial-gradient(2px 2px at 75px 25px, rgba(255,248,220,0.8), transparent 3px),
+    radial-gradient(3px 3px at 150px 85px, rgba(255,250,205,0.9), transparent 4px),
+    radial-gradient(2px 2px at 200px 55px, rgba(255,255,240,0.7), transparent 3px),
+    radial-gradient(4px 4px at 120px 120px, rgba(255,255,224,1), transparent 5px),
+    
+    /* Medium stars */
+    radial-gradient(2px 2px at 50px 90px, rgba(255,253,208,0.6), transparent 2px),
+    radial-gradient(1px 1px at 95px 65px, rgba(255,255,224,0.8), transparent 2px),
+    radial-gradient(2px 2px at 175px 30px, rgba(255,248,220,0.7), transparent 2px),
+    radial-gradient(1px 1px at 220px 95px, rgba(255,250,205,0.6), transparent 2px),
+    radial-gradient(2px 2px at 40px 130px, rgba(255,255,240,0.8), transparent 2px),
+    
+    /* Small twinkling stars */
+    radial-gradient(1px 1px at 80px 40px, rgba(255,255,224,0.9), transparent 1px),
+    radial-gradient(0.5px 0.5px at 140px 70px, rgba(255,248,220,0.7), transparent 1px),
+    radial-gradient(1px 1px at 190px 100px, rgba(255,250,205,0.8), transparent 1px),
+    radial-gradient(0.5px 0.5px at 30px 110px, rgba(255,253,208,0.6), transparent 1px),
+    radial-gradient(1px 1px at 110px 20px, rgba(255,255,240,0.9), transparent 1px),
+    
+    /* Few accent stars with very subtle color */
+    radial-gradient(2px 2px at 160px 50px, rgba(255,239,213,0.6), transparent 3px),
+    radial-gradient(1px 1px at 60px 15px, rgba(255,218,185,0.5), transparent 2px);
+    
+  background-repeat: repeat;
+  background-size: 250px 150px;
+  animation: sparkle 25s linear infinite;
+}
+
+.stars-bg::after {
+  background-image: 
+    /* Different layer of stars for depth - all yellow tones */
+    radial-gradient(2px 2px at 35px 65px, rgba(255,255,224,0.4), transparent 3px),
+    radial-gradient(1px 1px at 85px 105px, rgba(255,248,220,0.6), transparent 2px),
+    radial-gradient(3px 3px at 165px 35px, rgba(255,250,205,0.5), transparent 4px),
+    radial-gradient(1px 1px at 115px 80px, rgba(255,255,240,0.7), transparent 2px),
+    radial-gradient(2px 2px at 45px 20px, rgba(255,253,208,0.3), transparent 3px),
+    
+    /* More small stars */
+    radial-gradient(0.5px 0.5px at 125px 45px, rgba(255,255,224,0.8), transparent 1px),
+    radial-gradient(1px 1px at 185px 110px, rgba(255,248,220,0.6), transparent 1px),
+    radial-gradient(0.5px 0.5px at 65px 85px, rgba(255,250,205,0.9), transparent 1px),
+    radial-gradient(1px 1px at 205px 25px, rgba(255,255,240,0.5), transparent 1px),
+    
+    /* Very subtle warm accents */
+    radial-gradient(1px 1px at 155px 95px, rgba(255,239,213,0.4), transparent 2px),
+    radial-gradient(0.5px 0.5px at 95px 125px, rgba(255,218,185,0.3), transparent 1px);
+    
+  background-repeat: repeat;
+  background-size: 300px 200px;
+  animation: sparkle 35s linear infinite reverse;
+}
+
+@keyframes sparkle {
+  0% { 
+    transform: translateY(0px) rotate(0deg);
+    opacity: 1;
+  }
+  25% { 
+    opacity: 0.7;
+  }
+  50% { 
+    transform: translateY(-50px) rotate(180deg);
+    opacity: 1;
+  }
+  75% { 
+    opacity: 0.8;
+  }
+  100% { 
+    transform: translateY(-100px) rotate(360deg);
+    opacity: 1;
+  }
+}
+
+/* Additional twinkling effect */
+.stars-bg {
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+
+/* Shooting stars animation */
+.shooting-star {
+  position: absolute;
+  top: 10%;
+  right: -100px;
+  width: 2px;
+  height: 2px;
+  background: linear-gradient(45deg, rgba(255,255,255,1), transparent);
+  border-radius: 50%;
+  animation: shooting 8s linear infinite;
+  opacity: 0;
+}
+
+/* Yellow shooting stars */
+.yellow-shooting {
+  background: linear-gradient(45deg, rgba(255,255,224,1), rgba(255,248,220,0.8), transparent);
+}
+
+.shooting-star::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50px;
+  height: 1px;
+  background: linear-gradient(to left, rgba(255,255,255,0), rgba(255,255,224,0.9), rgba(255,255,255,0));
+  transform: translateX(50px) rotate(45deg);
+  border-radius: 50%;
+}
+
+.yellow-shooting::before {
+  background: linear-gradient(to left, rgba(255,255,224,0), rgba(255,255,224,0.9), rgba(255,248,220,0.6), rgba(255,255,224,0));
+}
+
+.shooting-star::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(to left, rgba(255,255,255,0), rgba(255,255,255,0.4), rgba(255,255,255,0));
+  transform: translateX(50px) rotate(45deg);
+  border-radius: 50%;
+}
+
+.yellow-shooting::after {
+  background: linear-gradient(to left, rgba(255,255,224,0), rgba(255,255,224,0.5), rgba(255,248,220,0.3), rgba(255,255,224,0));
+}
+
+@keyframes shooting {
+  0% {
+    transform: translateX(0) translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  20% {
+    transform: translateX(-200px) translateY(200px);
+    opacity: 1;
+  }
+  80% {
+    transform: translateX(-1000px) translateY(1000px);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateX(-1200px) translateY(1200px);
+    opacity: 0;
+  }
+}
+
+/* Enhanced twinkling for individual stars */
+@keyframes star-twinkle {
+  0%, 100% { 
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  15% { 
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+  30% { 
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  45% { 
+    opacity: 0.6;
+    transform: scale(0.9);
+  }
+  60% { 
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+  75% { 
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  90% { 
+    opacity: 0.8;
+    transform: scale(1);
+  }
+}
+
+@keyframes star-ray {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  25% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.4);
+  }
+  75% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+}
+
+@keyframes enhanced-twinkle {
+  0%, 100% { 
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  25% { 
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  50% { 
+    opacity: 0.7;
+    transform: scale(0.8);
+  }
+  75% { 
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* Pulsing glow effect */
+@keyframes star-glow {
+  0%, 100% {
+    filter: brightness(1) drop-shadow(0 0 2px currentColor);
+  }
+  50% {
+    filter: brightness(1.5) drop-shadow(0 0 8px currentColor);
+  }
+}
+
+/* Floating particles/dust effect */
+.space-dust {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-image: 
+    radial-gradient(0.5px 0.5px at 10% 20%, rgba(255,255,255,0.1), transparent 1px),
+    radial-gradient(0.5px 0.5px at 30% 60%, rgba(255,255,255,0.1), transparent 1px),
+    radial-gradient(0.5px 0.5px at 70% 30%, rgba(255,255,255,0.1), transparent 1px),
+    radial-gradient(0.5px 0.5px at 90% 80%, rgba(255,255,255,0.1), transparent 1px),
+    radial-gradient(0.5px 0.5px at 50% 40%, rgba(255,255,255,0.1), transparent 1px);
+  background-size: 400px 300px, 350px 250px, 300px 400px, 450px 350px, 250px 200px;
+  animation: float-dust 60s linear infinite;
+}
+
+@keyframes float-dust {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  25% {
+    transform: translateX(-50px) translateY(-100px);
+  }
+  50% {
+    transform: translateX(-100px) translateY(-50px);
+  }
+  75% {
+    transform: translateX(-150px) translateY(-150px);
+  }
+  100% {
+    transform: translateX(-200px) translateY(-200px);
+  }
+}
+
+/* Nebula effect */
+.nebula {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  background: 
+    radial-gradient(ellipse at 20% 30%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(75, 0, 130, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 20%, rgba(72, 61, 139, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 30% 80%, rgba(147, 112, 219, 0.1) 0%, transparent 50%);
+  animation: nebula-drift 120s ease-in-out infinite;
+}
+
+@keyframes nebula-drift {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.3;
+  }
+  25% {
+    transform: rotate(90deg) scale(1.1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: rotate(180deg) scale(0.9);
+    opacity: 0.4;
+  }
+  75% {
+    transform: rotate(270deg) scale(1.05);
+    opacity: 0.6;
+  }
+}
+
+/* Interactive cursor effects */
+body {
+  cursor: none;
+}
+
+/* Smooth transitions for all interactive elements */
+button, a, .cursor-pointer, .interactive-planet {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: none;
+}
+
+/* Enhanced hover effects */
+button:hover, a:hover {
+  transform: translateY(-2px);
+}
+
+/* Magnetic button effects */
+.magnetic-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.magnetic-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: left 0.6s;
+}
+
+.magnetic-button:hover::before {
+  left: 100%;
+}
+
+/* Simple smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Performance optimizations */
+* {
+  will-change: auto;
+}
+
+.floating-stars, .particle-system {
+  will-change: transform, opacity;
+}
+
+/* Enhanced glow effects */
+.glow-effect {
+  filter: drop-shadow(0 0 20px rgba(255, 223, 0, 0.3));
+  transition: filter 0.3s ease;
+}
+
+.glow-effect:hover {
+  filter: drop-shadow(0 0 30px rgba(255, 223, 0, 0.6));
+}
+
+/* Interactive quotes animations */
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
