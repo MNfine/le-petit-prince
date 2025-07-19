@@ -21,7 +21,7 @@ export default function TheDepartureChapter() {
 				imagePath="/images/illustrations/The_Departure.png"
 				content={content}
 				nextChapter="/chapters/the-world-of-adults"
-				prevChapter="/chapters/the-rose"
+				prevChapter="/chapters/the-rose-love"
 			/>
 		</>
 	);
