@@ -53,6 +53,19 @@ export default function ColorRevealCanvas({ src, brushRadius = 60 }: ColorReveal
     };
     window.addEventListener('mousemove', onMouseMove);
 
+    // Touch event support for mobile
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length > 0) {
+        const rect = grayCanvas.getBoundingClientRect();
+        const x = e.touches[0].clientX - rect.left;
+        const y = e.touches[0].clientY - rect.top;
+        mousePos.current = { x, y };
+        needsDraw.current = true;
+        waves.current.push({ start: performance.now(), x, y });
+      }
+    };
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+
     // Vòng vẽ liên tục
     const draw = () => {
       if (needsDraw.current) {
@@ -181,6 +194,7 @@ export default function ColorRevealCanvas({ src, brushRadius = 60 }: ColorReveal
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('resize', drawInitial);
+      window.removeEventListener('touchmove', onTouchMove);
     };
   }, [src, brushRadius]);
 

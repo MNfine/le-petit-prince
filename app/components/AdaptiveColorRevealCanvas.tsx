@@ -58,6 +58,19 @@ export default function AdaptiveColorRevealCanvas({
     };
     wrapper.addEventListener('mousemove', onMouseMove);
 
+    // Touch tracking
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length > 0) {
+        const rect = wrapper.getBoundingClientRect();
+        const x = e.touches[0].clientX - rect.left;
+        const y = e.touches[0].clientY - rect.top;
+        mousePos.current = { x, y };
+        needsDraw.current = true;
+        waves.current.push({ start: performance.now(), x, y });
+      }
+    };
+    wrapper.addEventListener('touchmove', onTouchMove);
+
     // Continuous draw loop
     const draw = () => {
       const cw = colorCanvas.width;
@@ -137,6 +150,7 @@ export default function AdaptiveColorRevealCanvas({
     return () => {
       window.removeEventListener('resize', drawInitial);
       wrapper.removeEventListener('mousemove', onMouseMove);
+      wrapper.removeEventListener('touchmove', onTouchMove);
     };
   }, [src, brushRadius]);
 
