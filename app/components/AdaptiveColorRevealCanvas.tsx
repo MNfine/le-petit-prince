@@ -40,8 +40,24 @@ export default function AdaptiveColorRevealCanvas({
       colorCtx.clearRect(0, 0, cw, ch);
       grayCtx.clearRect(0, 0, cw, ch);
       colorCtx.drawImage(img, 0, 0, cw, ch);
-      grayCtx.filter = 'grayscale(100%)';
+      // Vẽ ảnh màu lên grayCanvas trước
       grayCtx.drawImage(img, 0, 0, cw, ch);
+      // Chuyển sang grayscale bằng xử lý pixel
+      try {
+        const imageData = grayCtx.getImageData(0, 0, cw, ch);
+        const data = imageData.data;
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          // Công thức chuyển sang xám: 0.299*r + 0.587*g + 0.114*b
+          const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+          data[i] = data[i + 1] = data[i + 2] = gray;
+        }
+        grayCtx.putImageData(imageData, 0, 0);
+      } catch (err) {
+        // Nếu lỗi (do CORS hoặc trình duyệt), giữ nguyên ảnh màu
+      }
     };
 
     img.onload = drawInitial;
