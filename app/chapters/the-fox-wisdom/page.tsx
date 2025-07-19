@@ -1,6 +1,7 @@
 'use client';
 
 import FoxWisdomLayout from './components/FoxWisdomLayout';
+import BackgroundMusic from '../../components/BackgroundMusic';
 
 const content = [
   "After his encounters with the strange adults on other planets, the Little Prince arrived on Earth and landed in the vast Sahara Desert. Here, his journey of understanding truly began.",
@@ -20,13 +21,16 @@ const content = [
 
 export default function FoxWisdomChapter() {
   return (
-    <FoxWisdomLayout
-      title="The Fox's Wisdom"
-      subtitle="The secret to seeing what truly matters"
-      imagePath="/images/illustrations/The_Fox_Wisdom.png"
-      content={content}
-      nextChapter="/chapters/return-to-the-star"
-      prevChapter="/chapters/the-world-of-adults"
-    />
+    <>
+      <BackgroundMusic src="/audio/the-fox-wisdom.mp3" />
+      <FoxWisdomLayout
+        title="The Fox's Wisdom"
+        subtitle="The secret to seeing what truly matters"
+        imagePath="/images/illustrations/The_Fox_Wisdom.png"
+        content={content}
+        nextChapter="/chapters/return-to-the-star"
+        prevChapter="/chapters/the-world-of-adults"
+      />
+    </>
   );
 }

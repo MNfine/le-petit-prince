@@ -1,6 +1,7 @@
 'use client';
 
 import ReturnToStarLayout from './components/ReturnToStarLayout';
+import BackgroundMusic from '../../components/BackgroundMusic';
 
 const content = [
   "With his journey through the stars and his time on Earth drawing to a close, the Little Prince knew it was time to return to his asteroid and his beloved rose. The fox's wisdom had changed him forever.",
@@ -26,12 +27,15 @@ const content = [
 
 export default function ReturnToStarChapter() {
   return (
-    <ReturnToStarLayout
-      title="Return to the Star"
-      subtitle="The journey home to what matters most"
-      imagePath="/images/illustrations/Return_to_the_Star.png"
-      content={content}
-      prevChapter="/chapters/the-fox-wisdom"
-    />
+    <>
+      <BackgroundMusic src="/audio/return-to-the-star.mp3" />
+      <ReturnToStarLayout
+        title="Return to the Star"
+        subtitle="The journey home to what matters most"
+        imagePath="/images/illustrations/Return_to_the_Star.png"
+        content={content}
+        prevChapter="/chapters/the-fox-wisdom"
+      />
+    </>
   );
 }

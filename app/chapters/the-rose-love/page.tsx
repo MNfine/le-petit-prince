@@ -1,6 +1,7 @@
 'use client';
 
 import RoseLayout from './components/RoseLayout';
+import BackgroundMusic from '../../components/BackgroundMusic';
 
 const content = [
   "On a pristine morning on asteroid B-612, when dew still glistened on the golden soil, a curious shoot suddenly burst forth from the parched ground.",
@@ -12,13 +13,16 @@ const content = [
 
 export default function TheRoseChapter() {
   return (
-    <RoseLayout
-      title="The Rose's Love"
-      subtitle="A delicate flower that taught the meaning of love"
-      imagePath="/images/illustrations/The_Rose_Love.png"
-      content={content}
-      nextChapter="/chapters/the-departure"
-      prevChapter="/chapters/asteroid-b612"
-    />
+    <>
+      <BackgroundMusic src="/audio/the-rose-love.mp3" />
+      <RoseLayout
+        title="The Rose's Love"
+        subtitle="A delicate flower that taught the meaning of love"
+        imagePath="/images/illustrations/The_Rose_Love.png"
+        content={content}
+        nextChapter="/chapters/the-departure"
+        prevChapter="/chapters/asteroid-b612"
+      />
+    </>
   );
 }
