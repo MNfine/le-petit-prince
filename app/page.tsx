@@ -12,6 +12,8 @@ import BackgroundMusic from './components/BackgroundMusic';
 export default function Home() {
   // track which story section is currently in view
   const [currentSection, setCurrentSection] = useState(0);
+  const [showIntro, setShowIntro] = useState(true);
+  const [introStarted, setIntroStarted] = useState(false);
 
   // data for each story scene
   const storyScenes = [
@@ -93,6 +95,76 @@ export default function Home() {
       section.scrollIntoView({ behavior: 'smooth' });
     }
   };
+
+  // Nếu đang hiển thị intro, render overlay nút Start hoặc video
+  if (showIntro && !introStarted) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black">
+        {/* Background galaxy */}
+        <img src="/images/backgrounds/hero-background.jpg" alt="galaxy background" className="absolute inset-0 w-full h-full object-cover opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-transparent opacity-60" />
+
+        {/* Nội dung chính giữa màn hình */}
+        <div className="relative z-10 flex flex-col items-center justify-center w-full h-full p-4 text-center">
+          <h1 className="text-5xl md:text-7xl font-['Georgia'] text-white mb-6 drop-shadow-2xl animate-fade-in" style={{ textShadow: '0 0 15px rgba(255,255,255,0.8)' }}>
+            Le Petit Prince
+          </h1>
+          <p className="text-lg md:text-2xl text-white mb-10 opacity-90 animate-fade-in delay-300 font-['Roboto'] italic">
+            A journey among the stars, love, and wisdom
+          </p>
+
+          {/* Nút Start đơn giản, viền xanh dương galaxy */}
+          <button
+            className="relative px-10 py-5 text-white text-2xl md:text-3xl font-bold rounded-full border-4 border-blue-500 shadow-xl hover:scale-105 transition-transform duration-300 bg-transparent mt-28"
+            style={{ boxShadow: '0 0 24px 4px #3b82f6' }}
+            onClick={() => setIntroStarted(true)}
+          >
+            Start Your Adventure
+          </button>
+
+          <div className="absolute bottom-10 w-full flex justify-center animate-fade-in delay-700">
+            <span className="text-white/80 text-base md:text-lg tracking-wide font-['Roboto']">Tap to begin your cosmic journey</span>
+          </div>
+
+          {/* Hiệu ứng sao rơi nhẹ */}
+          <div className="absolute inset-0 pointer-events-none">
+            {[...Array(20)].map((_, i) => (
+              <div key={i} className="absolute bg-white rounded-full animate-falling-star" style={{
+                opacity: 0.8,
+                width: `${Math.random() * 3 + 1}px`,
+                height: `${Math.random() * 3 + 1}px`,
+                left: `${Math.random() * 100}%`,
+                top: `-${Math.random() * 20}%`,
+                animationDelay: `${Math.random() * 5}s`,
+                animationDuration: `${Math.random() * 10 + 5}s`
+              }} />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (showIntro && introStarted) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black">
+        <video
+          src="/video/intro.mp4"
+          autoPlay
+          playsInline
+          className="w-full h-full object-cover"
+          onEnded={() => setShowIntro(false)}
+        />
+        <button
+          className="absolute top-6 right-8 px-6 py-3 text-white text-lg font-bold rounded-full border-2 border-white bg-transparent shadow-lg hover:scale-105 transition-transform duration-300"
+          style={{ boxShadow: '0 0 18px 2px #fff, 0 0 8px 2px #fff' }}
+          onClick={() => setShowIntro(false)}
+        >
+          <span className="drop-shadow-glow">Skip Intro</span>
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-gray-900 min-h-screen overflow-x-hidden" suppressHydrationWarning>
