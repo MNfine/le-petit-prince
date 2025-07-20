@@ -1,57 +1,3 @@
-/* Hiệu ứng intro: fade-in, pulse, sparkle, glow, falling-star */
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-in {
-  animation: fade-in 1s ease-out forwards;
-}
-.animate-fade-in.delay-200 { animation-delay: 0.2s; }
-.animate-fade-in.delay-300 { animation-delay: 0.3s; }
-.animate-fade-in.delay-500 { animation-delay: 0.5s; }
-.animate-fade-in.delay-700 { animation-delay: 0.7s; }
-
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.03); }
-}
-.animate-pulse {
-  animation: pulse 2s infinite ease-in-out;
-}
-
-@keyframes sparkle {
-  0% { opacity: 0; transform: scale(0.5); }
-  40% { opacity: 1; transform: scale(1.1); }
-  80% { opacity: 0.7; transform: scale(1.3); }
-  100% { opacity: 0; transform: scale(1.5); }
-}
-.animate-sparkle {
-  animation: sparkle 1.2s linear infinite;
-  opacity: 0.7;
-  background: radial-gradient(circle, #fff 60%, transparent 100%);
-  filter: blur(2px);
-}
-
-@keyframes falling-star {
-  0% { opacity: 0; transform: translateY(0) translateX(0) scale(1) rotate(0); }
-  10% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(100vh) translateX(50px) scale(0.7) rotate(360deg); }
-}
-.animate-falling-star {
-  animation: falling-star 8s linear infinite;
-  opacity: 0.8;
-  filter: blur(1px);
-}
-
-@keyframes glow {
-  0% { box-shadow: 0 0 0px 0px #fff, 0 0 0px 0px #fbbf24, 0 0 0px 0px #a78bfa; }
-  50% { box-shadow: 0 0 24px 8px #fff, 0 0 32px 12px #fbbf24, 0 0 40px 16px #a78bfa; }
-  100% { box-shadow: 0 0 0px 0px #fff, 0 0 0px 0px #fbbf24, 0 0 0px 0px #a78bfa; }
-}
-.glow-btn {
-  animation: glow 1.2s ease-in-out infinite;
-}
 @import url('https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.min.css');
 @tailwind base;
 @tailwind components;
@@ -482,7 +428,7 @@ html {
 }
 
 /* Interactive quotes animations */
-@keyframes fade-in-up {
+@keyframes intro-fade-in-up {
   0% {
     opacity: 0;
     transform: translateY(20px) scale(0.8);
@@ -493,6 +439,6 @@ html {
   }
 }
 
-.animate-fade-in-up {
-  animation: fade-in-up 0.6s ease-out forwards;
+.animate-intro-fade-in-up {
+  animation: intro-fade-in-up 0.6s ease-out forwards;
 }

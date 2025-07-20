@@ -106,41 +106,73 @@ export default function Home() {
 
         {/* Main content in the center of the screen */}
         <div className="relative z-10 flex flex-col items-center justify-center w-full h-full p-4 text-center">
-          <h1 className="text-5xl md:text-7xl font-['Georgia'] text-white mb-6 drop-shadow-2xl animate-fade-in" style={{ textShadow: '0 0 15px rgba(255,255,255,0.8)' }}>
+          <h1 className="text-5xl md:text-7xl font-['Georgia'] text-white mb-6 drop-shadow-2xl animate-intro-fade-in" style={{ textShadow: '0 0 15px rgba(255,255,255,0.8)' }}>
             Le Petit Prince
           </h1>
-          <p className="text-lg md:text-2xl text-white mb-10 opacity-90 animate-fade-in delay-300 font-['Roboto'] italic">
+          <p className="text-lg md:text-2xl text-white mb-10 opacity-90 animate-intro-fade-in delay-300 font-['Roboto'] italic">
             A journey among the stars, love, and wisdom
           </p>
 
           {/* Simple Start button, blue galaxy border */}
           <button
-            className="relative px-10 py-5 text-white text-2xl md:text-3xl font-bold rounded-full border-4 border-blue-500 shadow-xl hover:scale-105 transition-transform duration-300 bg-transparent mt-28"
+            className="relative px-10 py-5 text-white text-2xl md:text-3xl font-bold rounded-full border-4 border-blue-500 shadow-xl hover:scale-105 transition-transform duration-300 bg-transparent mt-28 animate-intro-glow"
             style={{ boxShadow: '0 0 24px 4px #3b82f6' }}
             onClick={() => setIntroStarted(true)}
           >
             Start Your Adventure
           </button>
 
-          <div className="absolute bottom-10 w-full flex justify-center animate-fade-in delay-700">
+          <div className="absolute bottom-10 w-full flex justify-center animate-intro-fade-in delay-700">
             <span className="text-white/80 text-base md:text-lg tracking-wide font-['Roboto']">Tap to begin your cosmic journey</span>
           </div>
 
           {/* Gentle falling star effect */}
           <div className="absolute inset-0 pointer-events-none">
             {[...Array(20)].map((_, i) => (
-              <div key={i} className="absolute bg-white rounded-full animate-falling-star" style={{
-                opacity: 0.8,
-                width: `${Math.random() * 3 + 1}px`,
-                height: `${Math.random() * 3 + 1}px`,
-                left: `${Math.random() * 100}%`,
-                top: `-${Math.random() * 20}%`,
-                animationDelay: `${Math.random() * 5}s`,
-                animationDuration: `${Math.random() * 10 + 5}s`
-              }} />
+              <div
+                key={i}
+                className="absolute bg-white rounded-full animate-intro-falling-star"
+                style={{
+                  opacity: 0.8,
+                  width: `${Math.random() * 3 + 1}px`,
+                  height: `${Math.random() * 3 + 1}px`,
+                  left: `${Math.random() * 100}%`,
+                  top: `-${Math.random() * 20}%`,
+                  animationDelay: `${Math.random() * 5}s`,
+                  // Sử dụng biến CSS để truyền duration vào keyframe
+                  animationDuration: `${Math.random() * 10 + 5}s`,
+                }}
+              />
             ))}
           </div>
         </div>
+
+        {/* Styles specific to this intro overlay */}
+        <style jsx>{`
+          @keyframes intro-fade-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+          .animate-intro-fade-in {
+            animation: intro-fade-in 1s ease-out forwards;
+          }
+          .animate-intro-fade-in.delay-200 { animation-delay: 0.2s; }
+          .animate-intro-fade-in.delay-300 { animation-delay: 0.3s; }
+          .animate-intro-fade-in.delay-500 { animation-delay: 0.5s; }
+          .animate-intro-fade-in.delay-700 { animation-delay: 0.7s; }
+
+          @keyframes intro-falling-star {
+            0% { opacity: 0; transform: translateY(0) translateX(0) scale(1) rotate(0); }
+            10% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(100vh) translateX(50px) scale(0.7) rotate(360deg); }
+          }
+          .animate-intro-falling-star {
+            animation: intro-falling-star linear infinite;
+            opacity: 0.8;
+            filter: blur(1px);
+          }
+        `}</style>
       </div>
     );
   }
