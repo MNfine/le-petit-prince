@@ -91,7 +91,7 @@ export default function StorySection({ scene, index, isActive }: StorySectionPro
                   className="inline-flex items-center text-purple-300 hover:text-purple-200 transition-colors duration-300 cursor-pointer group"
                 >
                   <span className="mr-2">Discover more</span>
-                  <i className="ri-arrow-right-line group-hover:translate-x-1 transition-transform duration-300"></i>
+                  <span className="text-xl group-hover:translate-x-1 transition-transform duration-300">→</span>
                 </button>
               </div>
             </div>
