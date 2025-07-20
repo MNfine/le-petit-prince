@@ -146,7 +146,7 @@ export default function AnimatedStars() {
         </div>
       ))}
       
-      {/* Shooting stars với màu vàng nhạt */}
+      {/* Shooting stars with pale yellow color */}
       <div className="shooting-star yellow-shooting"></div>
       <div className="shooting-star yellow-shooting" style={{ animationDelay: '4s', top: '25%' }}></div>
       <div className="shooting-star yellow-shooting" style={{ animationDelay: '9s', top: '65%' }}></div>
