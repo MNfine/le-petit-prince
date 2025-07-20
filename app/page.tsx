@@ -31,7 +31,7 @@ export default function Home() {
       content: "Though his rose was sometimes difficult, she was unique in all the universe. The Little Prince learned that it was the time he spent with her that made her so special.",
       image: "/images/illustrations/The_Rose_Love.png",
       smallTitle: "A tale of love, beauty, and the time we give to what matters most",
-      path: "/chapters/the-rose"
+      path: "/chapters/the-rose-love"
     },
     {
       id: 3,
