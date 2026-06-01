@@ -4,11 +4,13 @@ import RoseLayout from './components/RoseLayout';
 import BackgroundMusic from '../../components/BackgroundMusic';
 
 const content = [
-  "On a pristine morning on asteroid B-612, when dew still glistened on the golden soil, a curious shoot suddenly burst forth from the parched ground.",
+  "A rose appears on B-612 and slowly opens into the Little Prince's first great attachment. At first it is only a fragile bloom, but its presence immediately changes the quiet of the small planet.",
 
-  "The Little Prince bent close, his gaze caught by each unfolding petal, as a delicate fragrance drifted through the silent dawn.",
-  
-  "Amid the lonely stretch of sand and stars, the very first rose appeared like a miracle, stirring in him a fierce longing to protect and cherish."
+  "He watches it grow, waters and protects it, and begins to care for it with a seriousness he has never felt before. The rose is delicate, proud, and difficult to understand, yet the Prince keeps returning to her side.",
+
+  "As the flower asks for attention and protection, the Prince learns that love is not simple admiration. It means responsibility, patience, and the willingness to stay with something fragile even when it is hard to understand.",
+
+  "This chapter is the beginning of that lesson. The rose becomes the first being he loves deeply, and the first one he must learn to leave behind."
 ];
 
 export default function TheRoseChapter() {

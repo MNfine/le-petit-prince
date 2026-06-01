@@ -116,7 +116,7 @@ export default function RoseLayout({
         </ClientOnlyWrapper>
 
         {/* Rose-specific animation effects */}
-        <div className="absolute inset-0 pointer-events-none z-10">
+        <div className="absolute inset-0 pointer-events-none z-30">
           <ClientOnlyWrapper>
             <FallingStars />
             <BloomingRose />
@@ -134,14 +134,14 @@ export default function RoseLayout({
       </div>
 
       {/* Chapter content - Enhanced with rose-themed appearance */}
-      <div className="max-w-4xl mx-auto px-4 py-16 relative z-10">
+      <div className="max-w-5xl mx-auto px-4 py-24 relative z-10">
         <article
-          className={`prose prose-lg prose-invert mx-auto transition-all duration-1500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          className={`prose prose-lg prose-invert mx-auto transition-all duration-1500 min-h-[78vh] ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           style={{
             background: 'linear-gradient(135deg, rgba(25, 14, 35, 0.7) 0%, rgba(45, 15, 40, 0.75) 25%, rgba(65, 20, 50, 0.8) 50%, rgba(45, 15, 40, 0.75) 75%, rgba(25, 14, 35, 0.7) 100%)',
             borderRadius: '32px',
-            padding: '3.5rem',
+            padding: '5rem 4.5rem',
             backdropFilter: 'blur(40px)',
             boxShadow: '0 10px 50px rgba(0, 0, 0, 0.5), inset 0 0 140px rgba(244, 114, 182, 0.25), 0 0 100px rgba(236, 72, 153, 0.2), 0 0 50px rgba(219, 39, 119, 0.15)',
             border: '1px solid rgba(244, 114, 182, 0.35)',
@@ -157,28 +157,26 @@ export default function RoseLayout({
             <div className="absolute bottom-[20%] right-[-5%] w-48 h-48 bg-pink-400/10 rounded-full blur-3xl"></div>
           </div>
 
-          {content.map((paragraph, index) => (
-            <p
-              key={index}
-              className={`leading-relaxed text-lg mb-8 transition-all duration-1000 ease-in-out opacity-0 translate-y-4 animate-fade-in-up`}
-              style={{
-                background: 'linear-gradient(135deg, #fecdd3 0%, #fda4af 25%, #fb7185 50%, #f43f5e 75%, #e11d48 100%)',
-                color: 'transparent',
-                WebkitBackgroundClip: 'text',
-                backgroundClip: 'text',
-                fontSize: '1.175rem',
-                fontWeight: '500',
-                lineHeight: '1.9',
-                textShadow: '0 0 25px rgba(244, 114, 182, 0.3)',
-                filter: 'drop-shadow(0 0 15px rgba(244, 114, 182, 0.2))',
-                animationDelay: `${index * 0.15}s`,
-                animationFillMode: 'forwards',
-                letterSpacing: '0.01em'
-              }}
-            >
-              {paragraph}
-            </p>
-          ))}
+          <div className="relative z-10 space-y-10">
+            {content.map((paragraph, index) => (
+              <p
+                key={index}
+                className={`text-[1.18rem] leading-[1.98] tracking-[0.01em] text-rose-100/90 ${index === 0 ? 'first-letter:text-6xl first-letter:font-semibold first-letter:float-left first-letter:mr-3 first-letter:mt-1' : ''}`}
+                style={{
+                  textShadow: '0 0 18px rgba(244, 114, 182, 0.16)',
+                  maxWidth: '64ch'
+                }}
+              >
+                {paragraph}
+              </p>
+            ))}
+
+            <div className="my-4 rounded-2xl border border-rose-400/20 bg-rose-950/20 px-6 py-5 text-rose-100/85 shadow-[0_0_40px_rgba(244,114,182,0.08)]">
+              <p className="m-0 text-[1.05rem] leading-[1.9] italic tracking-[0.01em]">
+                “What makes the rose unforgettable is not that she is perfect, but that she is singular. The heart gives meaning to the flower, and the flower gives the heart a reason to stay.”
+              </p>
+            </div>
+          </div>
           {children}
         </article>
 
