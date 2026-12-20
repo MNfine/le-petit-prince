@@ -22,7 +22,6 @@ interface StorySectionProps {
 export default function StorySection({ scene, index, isActive }: StorySectionProps) {
   const router = useRouter();
   const [isVisible, setIsVisible] = useState(false);
-  const [scrollY, setScrollY] = useState(0);
   const [stars, setStars] = useState<Array<{left: string, top: string, delay: string, duration: string}>>([]);
 
   useEffect(() => {
@@ -36,11 +35,6 @@ export default function StorySection({ scene, index, isActive }: StorySectionPro
     setStars(generatedStars);
   }, []);
 
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 interface PlanetProps {
   size: number;
@@ -193,7 +193,7 @@ function adjustColor(color: string, amount: number): string {
   
   if (!isHex) {
     // For named colors, return a simple fallback
-    return amount > 0 ? lightenColor(color, amount) : darkenColor(color, Math.abs(amount));
+    return color;
   }
   
   let hex = color.replace('#', '');
@@ -218,12 +218,3 @@ function clamp(num: number, min: number, max: number): number {
   return Math.min(Math.max(num, min), max);
 }
 
-function lightenColor(color: string, amount: number): string {
-  // Simple lightening for named colors
-  return `${color}`;
-}
-
-function darkenColor(color: string, amount: number): string {
-  // Simple darkening for named colors
-  return `${color}`;
-}

@@ -63,7 +63,7 @@ export const roseGardenDialogues: DialogItem[] = [
   {
     speaker: "Little Prince",
     text: "Good morning...",
-    position: "right" as "right"
+    position: "right" as const
   },
   {
     speaker: "Roses",

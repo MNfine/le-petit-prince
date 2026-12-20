@@ -48,7 +48,7 @@ export default function ColorRevealCanvas({ src, brushRadius = 60 }: ColorReveal
           data[i] = data[i + 1] = data[i + 2] = gray;
         }
         grayCtx.putImageData(imageData, 0, 0);
-      } catch (err) {
+      } catch {
         // Nếu lỗi (do CORS hoặc trình duyệt), giữ nguyên ảnh màu
       }
     };

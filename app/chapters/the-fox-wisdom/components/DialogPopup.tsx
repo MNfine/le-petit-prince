@@ -22,7 +22,7 @@ interface DialogPopupProps {
 
 const DialogPopup = ({ dialogues, isOpen, onClose }: DialogPopupProps) => {
   const [currentDialogueIndex, setCurrentDialogueIndex] = useState(0);
-  const [isComplete, setIsComplete] = useState(false);
+  const [, setIsComplete] = useState(false);
   
   // Reset state when dialog opens
   useEffect(() => {

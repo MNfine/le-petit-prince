@@ -40,7 +40,6 @@ export default function DepartureEffects() {
   // Generate a new star
   const generateStar = (): StarProps => {
     const screenWidth = typeof window !== 'undefined' ? window.innerWidth : 1000;
-    const screenHeight = typeof window !== 'undefined' ? window.innerHeight : 800;
     
     // Color variations - cool shooting star colors
     const colors = [

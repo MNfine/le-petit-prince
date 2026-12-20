@@ -55,7 +55,7 @@ export default function AdaptiveColorRevealCanvas({
           data[i] = data[i + 1] = data[i + 2] = gray;
         }
         grayCtx.putImageData(imageData, 0, 0);
-      } catch (err) {
+      } catch {
         // Nếu lỗi (do CORS hoặc trình duyệt), giữ nguyên ảnh màu
       }
     };
@@ -89,8 +89,6 @@ export default function AdaptiveColorRevealCanvas({
 
     // Continuous draw loop
     const draw = () => {
-      const cw = colorCanvas.width;
-      const ch = colorCanvas.height;
 
       if (needsDraw.current) {
         const { x, y } = mousePos.current;

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 interface ClientOnlyWrapperProps {
   children: React.ReactNode;
@@ -8,12 +9,13 @@ interface ClientOnlyWrapperProps {
 
 export default function ClientOnlyWrapper({ children }: ClientOnlyWrapperProps) {
   const [hasMounted, setHasMounted] = useState(false);
+  const path = usePathname();
 
   useEffect(() => {
     setHasMounted(true);
   }, []);
 
-  if (!hasMounted) {
+  if (!hasMounted || path === '/experience') {
     return null;
   }
 

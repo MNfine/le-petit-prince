@@ -36,13 +36,11 @@ export default function ReturnToStarLayout({
   subtitle,
   imagePath,
   content,
-  nextChapter,
   prevChapter = '/',
   children
 }: ReturnToStarLayoutProps) {
   const router = useRouter();
   const [isVisible, setIsVisible] = useState(false);
-  const [canNavigate, setCanNavigate] = useState(false);
   const [showFinalMessage, setShowFinalMessage] = useState(false);
   const [stars, setStars] = useState<{x: number, y: number, size: number, delay: number, duration: number}[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -75,24 +73,6 @@ export default function ReturnToStarLayout({
     return () => clearTimeout(timer);
   }, []);
 
-  // Enable next button when scrolled to bottom
-  useEffect(() => {
-    const handleScroll = () => {
-      const bottomReached =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 2;
-      setCanNavigate(bottomReached);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleNext = () => {
-    if (canNavigate && nextChapter) {
-      router.push(nextChapter);
-    }
-  };
 
   const handlePrev = () => {
     router.push(prevChapter);
@@ -237,7 +217,7 @@ export default function ReturnToStarLayout({
                 </div>
               </div>
               <p className="mt-6 text-blue-100/80 italic text-center max-w-2xl mx-auto">
-                "And at night I love to listen to the stars. It is like five hundred million little bells..."
+                &quot;And at night I love to listen to the stars. It is like five hundred million little bells...&quot;
               </p>
             </div>
             
@@ -270,19 +250,19 @@ export default function ReturnToStarLayout({
               <div className="mt-16 space-y-8 opacity-0 animate-fade-in-up" style={{ animationDelay: '2.5s', animationFillMode: 'forwards' }}>
                 <blockquote className="p-6 my-6 border-l-4 border-purple-400 bg-gradient-to-r from-blue-900/30 to-purple-800/10 rounded-r-lg">
                   <p className={`${caveat.className} text-xl text-purple-100 leading-relaxed tracking-wide`}>
-                    "Look at the sky. Ask yourselves: Has the sheep eaten the flower, or not? And you will see how everything changes..."
+                    &quot;Look at the sky. Ask yourselves: Has the sheep eaten the flower, or not? And you will see how everything changes...&quot;
                   </p>
                 </blockquote>
                 
                 <blockquote className="p-6 my-6 border-l-4 border-indigo-400 bg-gradient-to-r from-blue-900/30 to-indigo-800/10 rounded-r-lg">
                   <p className={`${caveat.className} text-xl text-indigo-100 leading-relaxed tracking-wide`}>
-                    "And when your sorrow is comforted, you will be content that you have known me. You will always be my friend."
+                    &quot;And when your sorrow is comforted, you will be content that you have known me. You will always be my friend.&quot;
                   </p>
                 </blockquote>
                 
                 <blockquote className="p-6 my-6 border-l-4 border-sky-400 bg-gradient-to-r from-blue-900/30 to-sky-800/10 rounded-r-lg">
                   <p className={`${caveat.className} text-xl text-sky-100 leading-relaxed tracking-wide`}>
-                    "In one of those stars, I shall be living. In one of them, I shall be laughing. And so it will be as if all the stars were laughing when you look at the sky at night."
+                    &quot;In one of those stars, I shall be living. In one of them, I shall be laughing. And so it will be as if all the stars were laughing when you look at the sky at night.&quot;
                   </p>
                 </blockquote>
               </div>
@@ -299,7 +279,7 @@ export default function ReturnToStarLayout({
             >
               <p className={`${dancingScript.className} text-2xl text-blue-200 mb-4`}>The End</p>
               <p className="text-blue-300/70 italic">
-                "All grown-ups were once children... but only few of them remember it."
+                &quot;All grown-ups were once children... but only few of them remember it.&quot;
               </p>
             </motion.div>
           </div>

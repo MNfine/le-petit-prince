@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import AdaptiveColorRevealCanvas from '../../../components/AdaptiveColorRevealCanvas';
 import StoryHeading from '../../../components/StoryHeading';
@@ -257,12 +257,12 @@ export default function FoxWisdomLayout({
                         <span className="inline-block transition-transform duration-300 group-hover:-translate-y-full">Click to view</span>
                         <span className="absolute top-0 left-0 h-full w-full flex items-center justify-center transform translate-y-full transition-transform duration-300 group-hover:translate-y-0">Conversation</span>
                       </span>
-                      <span className="block mt-1 text-xs text-purple-200 opacity-80">The Snake's Secret</span>
+                      <span className="block mt-1 text-xs text-purple-200 opacity-80">The Snake&apos;s Secret</span>
                     </button>
                   </div>
                 </div>
                 <p className="mt-4 text-amber-100/80 italic text-center">
-                  "I can take you farther than any ship could take you..."
+                  &quot;I can take you farther than any ship could take you...&quot;
                 </p>
               </div>
               
@@ -299,7 +299,7 @@ export default function FoxWisdomLayout({
                   </div>
                 </div>
                 <p className="mt-4 text-amber-100/80 italic text-center">
-                  "You are not at all like my rose. You are nothing yet..."
+                  &quot;You are not at all like my rose. You are nothing yet...&quot;
                 </p>
               </div>
               
@@ -331,19 +331,19 @@ export default function FoxWisdomLayout({
                         <span className="inline-block transition-transform duration-300 group-hover:-translate-y-full">Click to view</span>
                         <span className="absolute top-0 left-0 h-full w-full flex items-center justify-center transform translate-y-full transition-transform duration-300 group-hover:translate-y-0">Conversation</span>
                       </span>
-                      <span className="block mt-1 text-xs text-amber-200 opacity-80">The Fox's Request</span>
+                      <span className="block mt-1 text-xs text-amber-200 opacity-80">The Fox&apos;s Request</span>
                     </button>
                   </div>
                 </div>
                 <p className="mt-4 text-amber-100/80 italic text-center">
-                  "Please... tame me!"
+                  &quot;Please... tame me!&quot;
                 </p>
               </div>
               
               {/* Image 4: Fox Wisdom - Main image */}
               <div className="relative group z-30">
                 <h3 className={`${dancingScript.className} text-3xl font-bold mb-6 text-center text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-orange-100 drop-shadow-glow-amber tracking-wider`}>
-                  The Fox's Wisdom
+                  The Fox&apos;s Wisdom
                 </h3>
                 <div className="absolute -inset-4 rounded-xl bg-gradient-to-r from-sky-400 via-blue-300 to-cyan-400 opacity-30 group-hover:opacity-60 transition-opacity duration-700 blur-lg"></div>
                 <div className="relative w-full max-w-3xl mx-auto z-40 mt-8 mb-12">
@@ -381,7 +381,7 @@ export default function FoxWisdomLayout({
                   </div>
                 </div>
                 <p className="mt-4 text-amber-100/80 italic text-center">
-                  "It is only with the heart that one can see rightly. What is essential is invisible to the eye."
+                  &quot;It is only with the heart that one can see rightly. What is essential is invisible to the eye.&quot;
                 </p>
               </div>
             </div>
@@ -415,19 +415,19 @@ export default function FoxWisdomLayout({
               <div className="mt-16 space-y-8 opacity-0 animate-fade-in-up" style={{ animationDelay: '2s', animationFillMode: 'forwards' }}>
                 <blockquote className="p-6 my-6 border-l-4 border-sky-400 bg-gradient-to-r from-blue-900/30 to-sky-800/10 rounded-r-lg">
                   <p className={`${caveat.className} text-xl text-sky-100 leading-relaxed tracking-wide`}>
-                    "One sees clearly only with the heart. What is essential is invisible to the eye."
+                    &quot;One sees clearly only with the heart. What is essential is invisible to the eye.&quot;
                   </p>
                 </blockquote>
                 
                 <blockquote className="p-6 my-6 border-l-4 border-sky-400 bg-gradient-to-r from-blue-900/30 to-sky-800/10 rounded-r-lg">
                   <p className={`${caveat.className} text-xl text-sky-100 leading-relaxed tracking-wide`}>
-                    "It is the time you have wasted on your rose that makes your rose so important."
+                    &quot;It is the time you have wasted on your rose that makes your rose so important.&quot;
                   </p>
                 </blockquote>
                 
                 <blockquote className="p-6 my-6 border-l-4 border-sky-400 bg-gradient-to-r from-blue-900/30 to-sky-800/10 rounded-r-lg">
                   <p className={`${caveat.className} text-xl text-sky-100 leading-relaxed tracking-wide`}>
-                    "You become responsible, forever, for what you have tamed."
+                    &quot;You become responsible, forever, for what you have tamed.&quot;
                   </p>
                 </blockquote>
               </div>

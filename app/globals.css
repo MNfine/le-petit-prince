@@ -3,34 +3,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Hide NextJS error overlays and DevTools notifications */
-div[data-nextjs-toast],
-div[data-nextjs-toast-wrapper],
-div[data-next-error-overlay],
-div[id*="nextjs"],
-div[class*="nextjs-toast"],
-div[class*="error-overlay"],
-div[data-testid*="error"],
-div[role="alert"][class*="toast"],
-div[style*="z-index: 99999"],
-div[style*="position: fixed"][style*="top: 0"],
-.react-hot-toast,
-#__next-dev-error-overlay,
-nextjs-portal {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
-/* Hide specific DevTools notifications */
-div[data-next-badge-root="true"],
-div[data-nextjs-toast-wrapper="true"],
-div[style*="--duration-short"],
-div[style*="animate-out-duration"],
-div[style*="cubic-bezier(0.23, 0.88, 0.26, 0.92)"] {
-  display: none !important;
-}
 
 /* Stars background animation */
 .stars-bg {

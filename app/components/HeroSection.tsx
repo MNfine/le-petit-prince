@@ -2,7 +2,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import InteractiveParticles from './InteractiveParticles';
 import MagneticButton from './MagneticButton';
 import ParallaxPlanets from './ParallaxPlanets';
 
@@ -85,6 +84,7 @@ export default function HeroSection() {
             Begin the Journey
             <i className="ri-arrow-down-line ml-2 group-hover:translate-y-1 transition-transform duration-300" />
           </MagneticButton>
+          <a className="block mt-6 text-amber-100 underline underline-offset-8" href="/experience">Explore B-612 in 3D →</a>
         </div>
 
         {/* bouncing scroll indicator */}

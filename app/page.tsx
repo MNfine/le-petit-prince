@@ -121,6 +121,9 @@ export default function Home() {
           >
             Start Your Adventure
           </button>
+          <a href="/experience" className="mt-6 text-amber-100 underline underline-offset-8">
+            Explore B-612 in 3D →
+          </a>
 
           <div className="absolute bottom-10 w-full flex justify-center animate-intro-fade-in delay-700">
             <span className="text-white/80 text-base md:text-lg tracking-wide font-['Roboto']">Tap to begin your cosmic journey</span>
@@ -134,13 +137,13 @@ export default function Home() {
                 className="absolute bg-white rounded-full animate-intro-falling-star"
                 style={{
                   opacity: 0.8,
-                  width: `${Math.random() * 3 + 1}px`,
-                  height: `${Math.random() * 3 + 1}px`,
-                  left: `${Math.random() * 100}%`,
-                  top: `-${Math.random() * 20}%`,
-                  animationDelay: `${Math.random() * 5}s`,
+                  width: 1 + i % 3,
+                  height: 1 + i % 3,
+                  left: `${(i * 37) % 100}%`,
+                  top: `-${i}%`,
+                  animationDelay: `${(i * 1.7) % 5}s`,
                   // Sử dụng biến CSS để truyền duration vào keyframe
-                  animationDuration: `${Math.random() * 10 + 5}s`,
+                  animationDuration: `${5 + (i * 7) % 10}s`,
                 }}
               />
             ))}

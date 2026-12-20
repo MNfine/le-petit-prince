@@ -53,7 +53,7 @@ export default function AnimatedStars() {
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden">
-      {stars.map((star, index) => (
+      {stars.map((star) => (
         <div
           key={star.id}
           className="absolute"

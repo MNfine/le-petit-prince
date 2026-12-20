@@ -18,15 +18,12 @@ interface WorldOfAdultsLayoutProps {
 export default function WorldOfAdultsLayout({
     title,
     subtitle,
-    imagePath, // Not used directly, using predefined images
     content,
     nextChapter,
     prevChapter = '/',
     children
 }: WorldOfAdultsLayoutProps) {
     const router = useRouter();
-    const [isVisible, setIsVisible] = useState(false);
-    const [activeImage, setActiveImage] = useState(0);
     const [canNavigate, setCanNavigate] = useState(false);
 
     // Character-specific content paired with images
@@ -71,7 +68,6 @@ export default function WorldOfAdultsLayout({
     ];
 
     useEffect(() => {
-        setIsVisible(true);
         window.scrollTo(0, 0);
     }, []);
 
@@ -484,8 +480,8 @@ export default function WorldOfAdultsLayout({
                                         <div className="absolute top-6 left-0 w-4 h-4 bg-slate-800/70 border-l border-b border-gray-600/30 transform rotate-45 -translate-x-2 group-hover:bg-slate-800/80 group-hover:border-gray-500/50 transition-all duration-700"></div>
 
                                         {/* Decorative quote marks */}
-                                        <div className="absolute top-2 left-2 text-4xl opacity-10 font-serif text-gray-400 group-hover:opacity-20 transition-opacity duration-700">"</div>
-                                        <div className="absolute bottom-0 right-2 text-4xl opacity-10 font-serif text-gray-400 group-hover:opacity-20 transition-opacity duration-700">"</div>
+                                        <div className="absolute top-2 left-2 text-4xl opacity-10 font-serif text-gray-400 group-hover:opacity-20 transition-opacity duration-700">&quot;</div>
+                                        <div className="absolute bottom-0 right-2 text-4xl opacity-10 font-serif text-gray-400 group-hover:opacity-20 transition-opacity duration-700">&quot;</div>
 
                                         <p className="italic text-lg relative z-10" style={{
                                             background: 'linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #cbd5e1 100%)',
@@ -494,7 +490,7 @@ export default function WorldOfAdultsLayout({
                                             backgroundClip: 'text',
                                             fontWeight: '500'
                                         }}>
-                                            "{section.quote}"
+                                            &quot;{section.quote}&quot;
                                         </p>
                                     </div>
 

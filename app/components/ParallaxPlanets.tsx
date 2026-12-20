@@ -107,7 +107,7 @@ export default function ParallaxPlanets() {
                     : `rotate(${-(scrollY * (planet.speed < 0 ? -0.15 : 0.1) + (idx * 60))}deg)`
                 }}
               >
-                <p className="tooltip-text">"{text}"</p>
+                <p className="tooltip-text">&quot;{text}&quot;</p>
                 <p className="tooltip-author">— {author}</p>
               </div>
             </div>
